@@ -1,0 +1,33 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.crt
+*.cer
+credentials.json
+service-account*.json
+
+# Personal exports, answers, and voice recordings
+studyhub-backup*.json
+studyhub-profile*.json
+*profile*.json
+*backup*.json
+*export*.json
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.ogg

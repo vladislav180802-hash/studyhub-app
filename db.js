@@ -1,0 +1,3 @@
+const dbp=new Promise((resolve,reject)=>{const req=indexedDB.open('studyhub',1);req.onupgradeneeded=()=>{req.result.createObjectStore('data');};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+export async function get(key){const db=await dbp;return new Promise((resolve,reject)=>{const req=db.transaction('data','readonly').objectStore('data').get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+export async function set(key,value){const db=await dbp;return new Promise((resolve,reject)=>{const tx=db.transaction('data','readwrite');tx.objectStore('data').put(value,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
